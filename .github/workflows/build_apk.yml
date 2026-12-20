@@ -17,14 +17,16 @@ jobs:
           distribution: 'zulu'
           java-version: '17'
 
-      - name: Setup Gradle Cache
-        uses: gradle/gradle-build-action@v2
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
 
       - name: Build Android Release APK
         run: |
           cd android_kotlin
-          chmod +x gradlew || true
-          ./gradlew assembleRelease
+          # Setup a fresh wrapper on the runner since we built the directory manually
+          gradle wrapper
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
 
       - name: Upload Output Artifact
         uses: actions/upload-artifact@v3
