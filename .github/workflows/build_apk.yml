@@ -1,64 +1,34 @@
-name: Build Android APKs
-
+name: Build Kotlin Android Release APK
 on:
   push:
     branches: [ main ]
   workflow_dispatch:
 
 jobs:
-  build-kotlin:
-    name: Build Native Kotlin APK
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Set up Java JDK 17
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@v4
         with:
           distribution: 'zulu'
           java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
 
       - name: Build Android Release APK
         run: |
           cd android_kotlin
-          gradle wrapper --gradle-version 8.2
+          gradle wrapper
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleRelease --no-daemon
 
-      - name: Upload Native Kotlin APK
-        uses: actions/upload-artifact@v3
-        with: 
-          name: Native-Kotlin-Debug-APK
-          path: android_kotlin/app/build/outputs/apk/debug/app-debug.apk
-
-  build-flutter:
-    name: Build Flutter APK
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v3
-
-      - name: Set up Java JDK 17
-        uses: actions/setup-java@v3
+      - name: Upload Output Artifact
+        uses: actions/upload-artifact@v4
         with:
-          distribution: 'zulu'
-          java-version: '17'
-
-      - name: Set up Flutter SDK
-        uses: subosito/flutter-action@v2
-        with:
-          channel: 'stable'
-
-      - name: Build Flutter App
-        run: |
-          cd flutter_app
-          flutter create --platforms=android --org com.example .
-          flutter pub get
-          flutter build apk --debug
-
-      - name: Upload Flutter APK
-        uses: actions/upload-artifact@v3
-        with:
-          name: Flutter-Debug-APK
-          path: flutter_app/build/app/outputs/flutter-apk/app-debug.apk
+          name: KotlinArabicDigitRecognizer
+          path: android_kotlin/app/build/outputs/apk/release/app-release-unsigned.apk
