@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="model_options">
+        <item>Augmented MobileNetV2</item>
+        <item>MobileNetV2</item>
+        <item>Custom CNN</item>
+    </string-array>
+</resources>
