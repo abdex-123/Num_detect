@@ -8,25 +8,30 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - name: Set up Java
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Set up Java SDK
         uses: actions/setup-java@v3
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Setup Flutter
+
+      - name: Set up Flutter SDK
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
           flutter-version: '3.19.0'
-      - name: Build Android App
+
+      - name: Standardize Project & Build
         run: |
           cd flutter_app
-          # Re-create the project platforms with official Flutter build tools in the runner
-          flutter create --platforms=android .
+          # Re-initialize only target files securely
+          flutter create --platforms=android --org com.example .
           flutter pub get
           flutter build apk --release
-      - name: Upload Generated APK
+
+      - name: Upload APK
         uses: actions/upload-artifact@v3
         with:
           name: ArabicDigitRecognizer
