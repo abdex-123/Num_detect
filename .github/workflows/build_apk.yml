@@ -1,4 +1,4 @@
-name: Build Android Applications
+name: Build Android APKs
 
 on:
   push:
@@ -22,15 +22,14 @@ jobs:
       - name: Build Android Release APK
         run: |
           cd android_kotlin
-          # Setup fresh wrapper
           gradle wrapper --gradle-version 8.2
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
-      - name: Upload Kotlin APK
+      - name: Upload Native Kotlin APK
         uses: actions/upload-artifact@v3
-        with:
-          name: NativeKotlin-Debug-APK
+        with: 
+          name: Native-Kotlin-Debug-APK
           path: android_kotlin/app/build/outputs/apk/debug/app-debug.apk
 
   build-flutter:
@@ -51,7 +50,7 @@ jobs:
         with:
           channel: 'stable'
 
-      - name: Build Flutter APK
+      - name: Build Flutter App
         run: |
           cd flutter_app
           flutter create --platforms=android --org com.example .
