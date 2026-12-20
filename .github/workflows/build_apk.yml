@@ -17,13 +17,11 @@ jobs:
           distribution: 'zulu'
           java-version: '17'
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v3
-
       - name: Build Android Release APK
         run: |
           cd android_kotlin
-          gradle wrapper
+          # Force wrapper generation with highly-compatible Gradle 8.2
+          gradle wrapper --gradle-version 8.2
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
 
